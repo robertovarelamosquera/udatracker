@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Udatracker Order Management System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Udatracker</h1>
+    <p>Order Management System</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add New Order</h2>
+      <form id="add-order-form">
+        <label>Order ID <input type="text" id="order_id" required></label>
+        <label>Item Name <input type="text" id="item_name" required></label>
+        <label>Quantity <input type="number" id="quantity" min="1" value="1" required></label>
+        <label>Customer ID <input type="text" id="customer_id" required></label>
+        <button type="submit">Add Order</button>
+      </form>
+      <p id="add-order-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Look Up Order</h2>
+      <form id="lookup-form">
+        <label>Order ID <input type="text" id="lookup_order_id" required></label>
+        <button type="submit">Find</button>
+      </form>
+      <pre id="lookup-result"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Update Order Status</h2>
+      <form id="status-form">
+        <label>Order ID <input type="text" id="status_order_id" required></label>
+        <label>New Status
+          <select id="new_status">
+            <option>pending</option>
+            <option>processing</option>
+            <option>shipped</option>
+            <option>delivered</option>
+            <option>cancelled</option>
+          </select>
+        </label>
+        <button type="submit">Update</button>
+      </form>
+      <p id="status-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Orders</h2>
+      <label>Filter by status
+        <select id="filter_status">
+          <option value="">All</option>
+          <option>pending</option>
+          <option>processing</option>
+          <option>shipped</option>
+          <option>delivered</option>
+          <option>cancelled</option>
+        </select>
+      </label>
+      <button id="refresh-orders">Refresh</button>
+      <table id="orders-table">
+        <thead>
+          <tr><th>Order ID</th><th>Item</th><th>Qty</th><th>Customer</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
